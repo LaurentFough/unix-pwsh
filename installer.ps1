@@ -59,8 +59,8 @@ function Test-CreateProfile {
     # Define the profile block with versioning
     $profileBlock = @"
 # BEGIN unix-pwsh v$blockVersion
-if (Test-Path (Join-Path -Path `$env:USERPROFILE -ChildPath "unix-pwsh\Microsoft.PowerShell_profile.ps1")) {
-    . (Join-Path -Path `$env:USERPROFILE -ChildPath "unix-pwsh\Microsoft.PowerShell_profile.ps1")
+if (Test-Path (Join-Path -Path `$env:USERPROFILE -ChildPath ".config\unix-pwsh\Microsoft.PowerShell_profile.ps1")) {
+    . (Join-Path -Path `$env:USERPROFILE -ChildPath ".config\unix-pwsh\Microsoft.PowerShell_profile.ps1")
 } else {
     iex (iwr "$githubProfileUrl").Content
 }
@@ -71,7 +71,7 @@ if (Test-Path (Join-Path -Path `$env:USERPROFILE -ChildPath "unix-pwsh\Microsoft
     $currentContent = Get-Content -Path $profilePath -Raw
 
     # Remove any standalone occurrences of the block content
-$currentContent = $currentContent -replace 'if\s*\(\s*Test-Path\s*\(\s*Join-Path\s*-Path\s*`?\$env:USERPROFILE\s*-ChildPath\s*"unix-pwsh\\Microsoft.PowerShell_profile\.ps1"\s*\)\s*\)\s*\{\s*\.?\s*\(\s*Join-Path\s*-Path\s*`?\$env:USERPROFILE\s*-ChildPath\s*"unix-pwsh\\Microsoft.PowerShell_profile\.ps1"\s*\)\s*\}\s*else\s*\{\s*iex\s*\(\s*iwr\s*".*?/Microsoft\.PowerShell_profile\.ps1"\s*\)\.Content\s*\}', ''
+$currentContent = $currentContent -replace 'if\s*\(\s*Test-Path\s*\(\s*Join-Path\s*-Path\s*`?\$env:USERPROFILE\s*-ChildPath\s*"\.config\\unix-pwsh\\Microsoft.PowerShell_profile\.ps1"\s*\)\s*\)\s*\{\s*\.?\s*\(\s*Join-Path\s*-Path\s*`?\$env:USERPROFILE\s*-ChildPath\s*"\.config\\unix-pwsh\\Microsoft.PowerShell_profile\.ps1"\s*\)\s*\}\s*else\s*\{\s*iex\s*\(\s*iwr\s*".*?/Microsoft\.PowerShell_profile\.ps1"\s*\)\.Content\s*\}', ''
     # Check for existing block and its version
     if ($currentContent -match "# BEGIN unix-pwsh v(\d+\.\d+\.\d+)") {
         $existingVersion = $matches[1]
